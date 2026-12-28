@@ -1,0 +1,51 @@
+name: SkySense Hourly Ingestion & Agents
+
+on:
+  schedule:
+    - cron: "5 * * * *" # Runs at minute 5 of every hour
+  workflow_dispatch: # Allows manual trigger from GitHub Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  hourly-run:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run live ingestion
+        env:
+          OPENWEATHER_API_KEY: ${{ secrets.OPENWEATHER_API_KEY }}
+          AQICN_API_KEY: ${{ secrets.AQICN_API_KEY }}
+          CITY_NAME: Islamabad
+        run: python -m src.ingestion.ingest_live
+
+      - name: Rebuild features
+        run: python -m src.features.build_features
+
+      - name: Run LangGraph 4-Agent pipeline
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CITY_NAME: Islamabad
+        run: python -m src.agents.graph
+
+      - name: Commit updated logs & forecasts
+        run: |
+          git config user.name "SkySense Bot"
+          git config user.email "actions@github.com"
+          git add data/logs/ data/processed/ || true
+          git diff --cached --quiet || git commit -m "chore: hourly live forecast & agent logs"
+          git push

@@ -1,0 +1,38 @@
+name: SkySense Daily Model Retraining
+
+on:
+  schedule:
+    - cron: "0 2 * * *" # Runs daily at 02:00 UTC (07:00 AM PKT)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  retrain:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Retrain multi-family models
+        run: python -m src.training.train_models
+
+      - name: Commit updated model registry
+        run: |
+          git config user.name "SkySense Bot"
+          git config user.email "actions@github.com"
+          git add models/registry/ || true
+          git diff --cached --quiet || git commit -m "chore: daily model retraining & registry update"
+          git push
