@@ -10,3 +10,6 @@ shap
 streamlit
 groq
 langgraph
+plotly
+streamlit>=1.40
+pyarrow
