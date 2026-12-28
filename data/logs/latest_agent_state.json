@@ -1,0 +1,80 @@
+{
+  "run_timestamp": "2026-12-28T15:29:34.625489+00:00",
+  "city": "Islamabad",
+  "forecasts": {
+    "temperature": 7.31,
+    "humidity": 61.26,
+    "wind_speed": 3.8,
+    "aqi": 127.4,
+    "uv_index": 0.0,
+    "precipitation_mm": 0.6,
+    "rain_probability_pct": 12.8,
+    "wind_direction_deg": null
+  },
+  "hazards": [
+    {
+      "metric": "aqi",
+      "value": 127.4,
+      "level": "WARNING",
+      "label": "Poor Air Quality (AQI)"
+    }
+  ],
+  "alerts": {
+    "combined_llm_alert": "Hazards detected in Islamabad: Poor Air Quality (AQI): 127.4 (WARNING). General Public: limit unnecessary exposure. Sensitive Groups: stay indoors and monitor symptoms. Outdoor Workers: take frequent breaks and use protective gear.",
+    "summary": "Poor Air Quality (AQI): 127.4 (WARNING)"
+  },
+  "weather_report": "Islamabad 24-Hour Outlook: Expect temperatures around 7.31\u00b0C with 61.26% humidity and winds near 3.8 m/s. Air quality is forecasted at an AQI of 127.4 with a UV index of 0.0. Rain chance stands at 12.8% (0.6 mm expected). Active hazards: Poor Air Quality (AQI) (WARNING).",
+  "drift_events": [
+    {
+      "timestamp_utc": "2026-12-28T15:29:36.389956+00:00",
+      "metric": "temperature",
+      "drift_type": "data_drift_ks",
+      "score": 0.7557,
+      "p_value": 0.0,
+      "threshold": 0.35,
+      "drift_detected": true,
+      "action_taken": "flag_retrain"
+    },
+    {
+      "timestamp_utc": "2026-12-28T15:29:36.389956+00:00",
+      "metric": "humidity",
+      "drift_type": "data_drift_ks",
+      "score": 0.3215,
+      "p_value": 0.0111,
+      "threshold": 0.35,
+      "drift_detected": false,
+      "action_taken": "none"
+    },
+    {
+      "timestamp_utc": "2026-12-28T15:29:36.389956+00:00",
+      "metric": "aqi",
+      "drift_type": "data_drift_ks",
+      "score": 0.5488,
+      "p_value": 0.0,
+      "threshold": 0.35,
+      "drift_detected": true,
+      "action_taken": "flag_retrain"
+    },
+    {
+      "timestamp_utc": "2026-12-28T15:29:36.389956+00:00",
+      "metric": "wind_speed",
+      "drift_type": "data_drift_ks",
+      "score": 0.4299,
+      "p_value": 0.0002,
+      "threshold": 0.35,
+      "drift_detected": true,
+      "action_taken": "flag_retrain"
+    },
+    {
+      "timestamp_utc": "2026-12-28T15:29:36.389956+00:00",
+      "metric": "uv_index",
+      "drift_type": "data_drift_ks",
+      "score": 0.1534,
+      "p_value": 0.5803,
+      "threshold": 0.35,
+      "drift_detected": false,
+      "action_taken": "none"
+    }
+  ],
+  "retrain_needed": true
+}
