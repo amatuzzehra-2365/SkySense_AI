@@ -1,5 +1,5 @@
 {
-  "run_timestamp": "2026-12-30T21:16:39.649204+00:00",
+  "run_timestamp": "2026-12-31T02:32:01.057296+00:00",
   "city": "Islamabad",
   "forecasts": {
     "temperature": 7.31,
@@ -26,7 +26,7 @@
   "weather_report": "Islamabad 24-Hour Outlook: Expect temperatures around 7.31\u00b0C with 61.26% humidity and winds near 3.8 m/s. Air quality is forecasted at an AQI of 127.4 with a UV index of 0.0. Rain chance stands at 12.8% (0.6 mm expected). Active hazards: Poor Air Quality (AQI) (WARNING).",
   "drift_events": [
     {
-      "timestamp_utc": "2026-12-30T21:16:40.255625+00:00",
+      "timestamp_utc": "2026-12-31T02:32:01.470545+00:00",
       "metric": "temperature",
       "drift_type": "data_drift_ks",
       "score": 0.7557,
@@ -36,7 +36,7 @@
       "action_taken": "flag_retrain"
     },
     {
-      "timestamp_utc": "2026-12-30T21:16:40.255625+00:00",
+      "timestamp_utc": "2026-12-31T02:32:01.470545+00:00",
       "metric": "humidity",
       "drift_type": "data_drift_ks",
       "score": 0.3215,
@@ -46,7 +46,7 @@
       "action_taken": "none"
     },
     {
-      "timestamp_utc": "2026-12-30T21:16:40.255625+00:00",
+      "timestamp_utc": "2026-12-31T02:32:01.470545+00:00",
       "metric": "aqi",
       "drift_type": "data_drift_ks",
       "score": 0.5488,
@@ -56,7 +56,7 @@
       "action_taken": "flag_retrain"
     },
     {
-      "timestamp_utc": "2026-12-30T21:16:40.255625+00:00",
+      "timestamp_utc": "2026-12-31T02:32:01.470545+00:00",
       "metric": "wind_speed",
       "drift_type": "data_drift_ks",
       "score": 0.4299,
@@ -66,7 +66,7 @@
       "action_taken": "flag_retrain"
     },
     {
-      "timestamp_utc": "2026-12-30T21:16:40.255625+00:00",
+      "timestamp_utc": "2026-12-31T02:32:01.470545+00:00",
       "metric": "uv_index",
       "drift_type": "data_drift_ks",
       "score": 0.1534,
