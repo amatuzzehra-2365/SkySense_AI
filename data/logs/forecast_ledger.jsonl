@@ -68,3 +68,10 @@
 {"timestamp_utc": "2026-12-31T02:32:01.057296+00:00", "city": "Islamabad", "metric": "uv_index", "model": "random_forest", "forecast_24h": 0.0}
 {"timestamp_utc": "2026-12-31T02:32:01.057296+00:00", "city": "Islamabad", "metric": "precipitation_mm", "model": "lstm", "forecast_24h": 0.6}
 {"timestamp_utc": "2026-12-31T02:32:01.057296+00:00", "city": "Islamabad", "metric": "rain_probability_pct", "model": "random_forest_classifier", "forecast_24h": 12.8}
+{"timestamp_utc": "2026-12-31T10:38:15.392046+00:00", "city": "Islamabad", "metric": "temperature", "model": "ridge", "forecast_24h": 7.31}
+{"timestamp_utc": "2026-12-31T10:38:15.392046+00:00", "city": "Islamabad", "metric": "humidity", "model": "random_forest", "forecast_24h": 61.26}
+{"timestamp_utc": "2026-12-31T10:38:15.392046+00:00", "city": "Islamabad", "metric": "wind_speed", "model": "random_forest", "forecast_24h": 3.8}
+{"timestamp_utc": "2026-12-31T10:38:15.392046+00:00", "city": "Islamabad", "metric": "aqi", "model": "ridge", "forecast_24h": 127.4}
+{"timestamp_utc": "2026-12-31T10:38:15.392046+00:00", "city": "Islamabad", "metric": "uv_index", "model": "random_forest", "forecast_24h": 0.0}
+{"timestamp_utc": "2026-12-31T10:38:15.392046+00:00", "city": "Islamabad", "metric": "precipitation_mm", "model": "lstm", "forecast_24h": 0.6}
+{"timestamp_utc": "2026-12-31T10:38:15.392046+00:00", "city": "Islamabad", "metric": "rain_probability_pct", "model": "random_forest_classifier", "forecast_24h": 12.8}
